@@ -74,7 +74,7 @@ function TemplateView({ k, opts }: { k: TemplateKey; opts: PlaygroundOpts }) {
           </div>
           <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
             <img src="https://avatars.githubusercontent.com/u/14985020?s=48&v=4" width={28} height={28} style={{ borderRadius: 999, border: "1px solid rgba(255,255,255,.2)" }} />
-            <span style={{ fontSize: 13, opacity: .8 }}>vercel/satori · v0.33.0</span>
+            <span style={{ fontSize: 13, opacity: .8 }}>vercel/satori · v0.64.3</span>
             <span style={{ marginLeft: "auto", fontSize: 12, opacity: .5 }}>600 × 315 · SVG</span>
           </div>
         </div>
@@ -203,7 +203,7 @@ function TemplateView({ k, opts }: { k: TemplateKey; opts: PlaygroundOpts }) {
             <div style={{ flex: 1, background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 12, padding: 12, display: "flex", flexDirection: "column", gap: 6 }}>
               <div style={{ width: 24, height: 24, borderRadius: 8, background: "#fef3c7", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12 }}>◐</div>
               <div style={{ fontSize: 12, fontWeight: 700, color: "#0f172a" }}>Flexbox 布局</div>
-              <div style={{ fontSize: 11, color: "#64748b" }}>Yoga 引擎 · gap / align / justify</div>
+              <div style={{ fontSize: 11, color: "#64748b" }}>Taffy 引擎 · Flex / Grid</div>
             </div>
             <div style={{ flex: 1, background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 12, padding: 12, display: "flex", flexDirection: "column", gap: 6 }}>
               <div style={{ width: 24, height: 24, borderRadius: 8, background: "#dcfce7", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12 }}>⬢</div>
@@ -299,14 +299,14 @@ export default function App() {
           <span style={{ opacity: .5 }}> → </span>
           <span style={{ background: "linear-gradient(90deg,#f43f5e,#f59e0b)", backgroundClip: "text", color: "transparent" as any }}>SVG</span>
         </div>
-        <div style={{ marginTop: 10, fontSize: 13, opacity: .7, lineHeight: 1.6, maxWidth: 520 }}>无需浏览器 · Yoga 布局 · 支持渐变/阴影/滤镜/裁剪/中日韩排版 · 为 OG Image 而生</div>
+        <div style={{ marginTop: 10, fontSize: 13, opacity: .7, lineHeight: 1.6, maxWidth: 520 }}>无需浏览器 · Taffy 布局 · 支持 Flex/Grid、渐变/阴影/滤镜/裁剪/中日韩排版 · 为 OG Image 而生</div>
         <div style={{ display: "flex", gap: 8, marginTop: 14, flexWrap: "wrap" }}>
           {["flex", "gradient", "filter", "clipPath", "mask", "squircle"].map(t => (
             <span key={t} style={{ fontSize: 11, padding: "6px 10px", borderRadius: 999, background: "rgba(255,255,255,.08)", border: "1px solid rgba(255,255,255,.12)" }}>{t}</span>
           ))}
         </div>
         <div style={{ display: "flex", gap: 10, marginTop: "auto", alignItems: "center" }}>
-          <div style={{ fontSize: 12, opacity: .6 }}>600×340 · embedFont: true · Yoga WASM</div>
+          <div style={{ fontSize: 12, opacity: .6 }}>600×340 · embedFont: true · Taffy WASM</div>
           <div style={{ marginLeft: "auto", display: "flex", gap: 6 }}>
             <div style={{ width: 72, height: 28, borderRadius: 999, background: "white", display: "flex", alignItems: "center", justifyContent: "center", color: "#0a0a0f", fontWeight: 800, fontSize: 11 }}>JSX ✓</div>
             <div style={{ width: 72, height: 28, borderRadius: 999, background: "transparent", border: "1px solid rgba(255,255,255,.2)", display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontSize: 11 }}>TS ✓</div>
@@ -365,7 +365,7 @@ const svg = await satori(
           <a href="#" className="brand">
             <span className="brand-mark"><SatoriLogo size={24} /></span>
             <span>Satori <small>中文</small></span>
-            <span className="badge">v0.33.0 · 最新</span>
+            <span className="badge">v0.64.3 · 最新</span>
           </a>
           <div className="nav-links">
             <a href="#playground">演练场</a>
@@ -383,7 +383,7 @@ const svg = await satori(
           <div>
             <span className="kicker reveal"><i /> 适用于 Node / 浏览器 / Workers · WASM 驱动</span>
             <h1 className="h1 reveal reveal-d1">用 <em>JSX 与 CSS</em><br />生成精致的 SVG</h1>
-            <p className="lead reveal reveal-d1">Satori 将 HTML + CSS 转为 SVG 字符串，底层采用 Yoga 布局与 HarfBuzz 排版，样式与浏览器高度一致。无需截图、无需 Headless，直接在服务端生成 OG 图、社交卡片、封面与海报。</p>
+            <p className="lead reveal reveal-d1">Satori 将 HTML + CSS 转为 SVG 字符串，底层采用 Taffy 布局（Flexbox / Grid / 块级）与 HarfBuzz 排版，样式与浏览器高度一致。无需截图、无需 Headless，直接在服务端生成 OG 图、社交卡片、封面与海报。</p>
             <div className="hero-actions reveal reveal-d2">
               <a className="btn btn-aurora" href="#playground">打开实时演练场 →</a>
               <a className="btn btn-ghost" href="https://vercel.com/docs/og-image-generation" target="_blank" rel="noreferrer">Vercel OG 文档</a>
@@ -391,7 +391,7 @@ const svg = await satori(
             <div className="inst reveal reveal-d2"><b>bun add satori</b><span style={{ opacity: .6 }}># 或 npm / pnpm / yarn</span> <button className="copy" onClick={() => { copy("bun add satori"); showToast("已复制：bun add satori") }}>复制</button></div>
             <div className="stats reveal reveal-d3">
               <span><strong>80+</strong> CSS 属性</span>
-              <span><strong>TTF / OTF / WOFF</strong> 字体</span>
+              <span><strong>TTF / OTF / WOFF / WOFF2</strong> 字体</span>
               <span><strong>SVG 1.1</strong> 路径内嵌</span>
               <span><strong style={{ color: status === "ready" ? "#10b981" : "#f59e0b" }}>{status === "ready" ? "● 字体就绪" : status === "loading" ? "○ 字体加载中…" : "字体加载失败"}</strong></span>
             </div>
@@ -405,11 +405,11 @@ const svg = await satori(
               <span style={{ marginLeft: "auto", fontSize: 11, color: "#10b981", fontWeight: 700 }}>{generating ? "生成中…" : "实时"}</span>
             </div>
             <div className="hero-svg-wrap">
-              {heroSvg ? <div dangerouslySetInnerHTML={{ __html: heroSvg }} /> : <div style={{ color: "#6b6b82", fontSize: 13 }}>{status === "loading" ? "正在加载字体与 Yoga WASM…" : "生成中…"}</div>}
+              {heroSvg ? <div dangerouslySetInnerHTML={{ __html: heroSvg }} /> : <div style={{ color: "#6b6b82", fontSize: 13 }}>{status === "loading" ? "正在加载字体与 WASM…" : "生成中…"}</div>}
               <span className="badge-live"><i /> LIVE SVG</span>
             </div>
             <div style={{ display: "flex", gap: 8, marginTop: 12, flexWrap: "wrap" }}>
-              <span className="tag">JSX 运行时</span><span className="tag">Flexbox (Yoga)</span><span className="tag">HarfBuzz</span><span className="tag">WASM</span>
+              <span className="tag">JSX 运行时</span><span className="tag">Flexbox + Grid (Taffy)</span><span className="tag">HarfBuzz</span><span className="tag">WASM</span>
             </div>
           </div>
         </div>
@@ -422,11 +422,11 @@ const svg = await satori(
           <div className="grid3">
             {[
               { icon: "◐", title: "直觉的 JSX", desc: "像写 React 一样写图片：<div style={{display:'flex'}}> 即可，所见即所得。支持自定义组件与无状态函数。" },
-              { icon: "⬢", title: "确定性布局", desc: "基于 Yoga 的 Flexbox 引擎，支持 absolute / relative、width/height、gap、padding、margin 等，像素级可控。" },
+              { icon: "⬢", title: "确定性布局", desc: "基于 Taffy 的布局引擎，支持 Flexbox、Grid 与块级布局，以及 absolute / relative、width/height、gap、padding、margin 等，像素级可控。" },
               { icon: "✦", title: "完整排版", desc: "HarfBuzz 整形 + OpenType 特性（liga/smcp/ss01…）、中文/日文 locale、Emoji graphemeImages 映射。" },
               { icon: "🎨", title: "视觉表现力", desc: "linear/radial 渐变、阴影、滤镜、backdropFilter、clipPath、mask、transform、opacity 等一应俱全。" },
-              { icon: "⚡", title: "跨运行时", desc: "浏览器、Node ≥16、Web Workers、Cloudflare Workers（standalone + yoga.wasm）均可运行。" },
-              { icon: "🧩", title: "字体即数据", desc: "TTF/OTF/WOFF 内嵌为 <path>，无需外链；也可 embedFont:false 输出 <text> 保留可检索文本。" },
+              { icon: "⚡", title: "跨运行时", desc: "浏览器、Node ≥16、Web Workers、Cloudflare Workers（standalone + layout.wasm）均可运行。" },
+              { icon: "🧩", title: "字体即数据", desc: "TTF/OTF/WOFF/WOFF2 内嵌为 <path>，无需外链；也可 embedFont:false 输出 <text> 保留可检索文本。" },
             ].map(c => (
               <div key={c.title} className="card">
                 <div className="icon">{c.icon}</div>
@@ -549,7 +549,7 @@ const svg = await satori(
       <section id="css" className="section">
         <div className="container">
           <h2>CSS 支持一览 <span>· 覆盖 80+ 属性</span></h2>
-          <p className="sub">Satori 采用 Yoga 布局 + 自研渲染，支持下表子集（与浏览器高度一致，但非 100% 完整）。更多示例见上方演练场。</p>
+          <p className="sub">Satori 采用 Taffy 布局 + 自研渲染，支持下表子集（与浏览器高度一致，但非 100% 完整）。更多示例见上方演练场。</p>
           <div className="table-wrap">
             <table>
               <thead><tr><th>分类</th><th>属性</th><th>支持</th><th>示例</th></tr></thead>
@@ -559,16 +559,17 @@ const svg = await satori(
                 <tr><td>尺寸</td><td>width / height / min/max-*</td><td className="ok">✓</td><td>不支持 min/max-content</td></tr>
                 <tr><td>盒模型</td><td>margin / padding / border / borderRadius / boxSizing / overflow</td><td className="ok">✓</td><td>支持 50% / 5px 等</td></tr>
                 <tr><td>新特性</td><td>cornerShape: squircle / scoop / notch / bevel</td><td className="ok">✓</td><td>需配合 borderRadius</td></tr>
-                <tr><td>Flex</td><td>flexDirection / wrap / gap / align / justify / grow/shrink</td><td className="ok">✓</td><td>Yoga 引擎</td></tr>
+                <tr><td>Flex</td><td>flexDirection / wrap / gap / align / justify / grow/shrink</td><td className="ok">✓</td><td>Taffy 引擎</td></tr>
+                <tr><td>Grid</td><td>gridTemplateColumns / Rows / Areas / autoFlow + placeItems</td><td className="ok">✓</td><td>不支持 subgrid / masonry</td></tr>
                 <tr><td>字体</td><td>fontFamily / size / weight / style / fontFeatureSettings</td><td className="ok">✓</td><td>HarfBuzz 连字/小型大写</td></tr>
                 <tr><td>文本</td><td>textAlign / transform / decoration / shadow / lineHeight / clamp</td><td className="ok">✓</td><td>支持 ellipsis</td></tr>
                 <tr><td>背景</td><td>backgroundColor / Image (gradient/url) / Position / Size / Clip</td><td className="ok">✓</td><td>支持 repeating-*</td></tr>
-                <tr><td>变换</td><td>transform: translate / rotate / scale / skew + transformOrigin</td><td className="ok">✓</td><td>不支持 3D</td></tr>
+                <tr><td>变换</td><td>transform: translate / rotate / scale / skew / matrix + transformOrigin</td><td className="ok">✓</td><td>3D 与透视近似支持</td></tr>
                 <tr><td>视觉</td><td>opacity / boxShadow / filter / backdropFilter / objectFit</td><td className="ok">✓</td><td>blur / hue-rotate 等</td></tr>
                 <tr><td>裁剪</td><td>clipPath: circle/ellipse/inset/polygon/path/shape()</td><td className="ok">✓</td><td>最强能力之一</td></tr>
                 <tr><td>遮罩</td><td>maskImage / Position / Size / Repeat</td><td className="ok">✓</td><td>linear-gradient 遮罩</td></tr>
                 <tr><td>其他</td><td>WebkitTextStroke / CSS 变量 var(--*)</td><td className="ok">✓</td><td>支持嵌套与回退</td></tr>
-                <tr><td>不支持</td><td>z-index / calc / 3D transform / style 标签外链</td><td className="no">—</td><td>文档靠后者层级更高</td></tr>
+                <tr><td>不支持</td><td>table / ruby 布局、@font-face / @keyframes 等 at-rule</td><td className="no">—</td><td>&lt;link&gt; / &lt;script&gt; 外链资源不加载</td></tr>
               </tbody>
             </table>
           </div>
@@ -586,12 +587,12 @@ const svg = await satori(
             <div className="card">
               <div className="icon">1</div>
               <h3>安装</h3>
-              <p><code style={{ background: "rgba(255,255,255,.06)", padding: "4px 8px", borderRadius: 8 }}>bun add satori</code> · 最新 0.33.0，支持 React 19 + ESM。Bun / Node / 浏览器 / Workers 均可。</p>
+              <p><code style={{ background: "rgba(255,255,255,.06)", padding: "4px 8px", borderRadius: 8 }}>bun add satori</code> · 最新 0.64.3，支持 React 19 + ESM。Bun / Node / 浏览器 / Workers 均可。</p>
             </div>
             <div className="card">
               <div className="icon">2</div>
               <h3>准备字体</h3>
-              <p>TTF/OTF/WOFF 皆可（暂不支持 WOFF2）。通过 <code style={{ background: "rgba(255,255,255,.06)", padding: "4px 8px", borderRadius: 8 }}>fetch</code> 或 <code style={{ background: "rgba(255,255,255,.06)", padding: "4px 8px", borderRadius: 8 }}>fs.readFile</code> 取得 ArrayBuffer 后传入 <code style={{ background: "rgba(255,255,255,.06)", padding: "4px 8px", borderRadius: 8 }}>fonts</code>。</p>
+              <p>TTF/OTF/WOFF/WOFF2 皆可。通过 <code style={{ background: "rgba(255,255,255,.06)", padding: "4px 8px", borderRadius: 8 }}>fetch</code> 或 <code style={{ background: "rgba(255,255,255,.06)", padding: "4px 8px", borderRadius: 8 }}>fs.readFile</code> 取得 ArrayBuffer 后传入 <code style={{ background: "rgba(255,255,255,.06)", padding: "4px 8px", borderRadius: 8 }}>fonts</code>。</p>
             </div>
             <div className="card">
               <div className="icon">3</div>
@@ -649,11 +650,11 @@ export async function GET(){
             </div>
             <div className="card">
               <h3>Workers 独立构建</h3>
-              <p style={{ fontSize: 13, lineHeight: 1.7 }}>若环境限制动态 WASM，使用 standalone：先 fetch <code>yoga.wasm</code> 再 init。</p>
+              <p style={{ fontSize: 13, lineHeight: 1.7 }}>若环境限制动态 WASM，使用 standalone：先 fetch <code>layout.wasm</code> 再 init。</p>
               <div className="code-block" style={{ marginTop: 10, borderRadius: 10, border: "1px solid var(--border)" }}>{`import satori, { init } from 'satori/standalone'
-const yoga = await fetch('https://unpkg.com/satori/yoga.wasm')
+const layout = await fetch('https://unpkg.com/satori/layout.wasm')
   .then(r=>r.arrayBuffer())
-await init(yoga)
+await init(layout)
 const svg = await satori(<div>hello</div>, opts)`}</div>
             </div>
           </div>
