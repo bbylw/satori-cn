@@ -1,29 +1,46 @@
-// Satori 品牌图标「悟之星芒」：主四角星 + 45° 副星芒 + 中心高光核
-export function SatoriLogo({ size = 24 }: { size?: number }) {
+import { useId } from "react"
+
+const TILE = "M14 1.5H37.5L46.5 10.5V34Q46.5 46.5 34 46.5H14Q1.5 46.5 1.5 34V14Q1.5 1.5 14 1.5Z"
+const S = "M36 14C31 8.6 16.6 8.4 13.8 16.4C11.7 22.2 19 24 24 24C29 24 36.3 25.8 34.2 31.6C31.4 39.6 17 39.4 12 34"
+
+export default function SatoriLogo({ size = 24 }: { size?: number }) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "")
   return (
-    <svg className="satori-logo" width={size} height={size} viewBox="0 0 48 48" fill="none" aria-hidden="true">
+    <svg
+      className="satori-logo"
+      width={size}
+      height={size}
+      viewBox="0 0 48 48"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Satori"
+    >
       <defs>
-        <linearGradient id="sl-grad" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#a78bfa" />
-          <stop offset=".5" stopColor="#8b5cf6" />
-          <stop offset="1" stopColor="#06b6d4" />
+        <linearGradient id={`st-tile-${uid}`} x1="6" y1="1" x2="42" y2="47" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#1c1c31" />
+          <stop offset=".55" stopColor="#11111c" />
+          <stop offset="1" stopColor="#0a0a11" />
         </linearGradient>
-        <radialGradient id="sl-core" cx=".5" cy=".5" r=".5">
-          <stop stopColor="#fff" stopOpacity=".95" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        <radialGradient id={`st-glow-${uid}`} cx=".5" cy=".5" r=".5">
+          <stop stopColor="#8b5cf6" stopOpacity=".45" />
+          <stop offset="1" stopColor="#8b5cf6" stopOpacity="0" />
         </radialGradient>
+        <linearGradient id={`st-ink-${uid}`} x1="10" y1="11" x2="38" y2="37" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#e9d5ff" />
+          <stop offset=".4" stopColor="#a78bfa" />
+          <stop offset=".72" stopColor="#8b5cf6" />
+          <stop offset="1" stopColor="#22d3ee" />
+        </linearGradient>
+        <clipPath id={`st-clip-${uid}`}>
+          <path d={TILE} />
+        </clipPath>
       </defs>
-      <path
-        d="M24 12.5 C25 19 29 23 35.5 24 C29 25 25 29 24 35.5 C23 29 19 25 12.5 24 C19 23 23 19 24 12.5 Z"
-        fill="url(#sl-grad)"
-        opacity=".38"
-        transform="rotate(45 24 24)"
-      />
-      <path
-        d="M24 4 C26 16 32 22 44 24 C32 26 26 32 24 44 C22 32 16 26 4 24 C16 22 22 16 24 4 Z"
-        fill="url(#sl-grad)"
-      />
-      <circle cx="24" cy="24" r="6.5" fill="url(#sl-core)" />
+      <path d={TILE} fill={`url(#st-tile-${uid})`} stroke="rgba(255,255,255,.13)" strokeWidth="1.5" />
+      <g clipPath={`url(#st-clip-${uid})`}>
+        <circle cx="16" cy="14" r="20" fill={`url(#st-glow-${uid})`} />
+      </g>
+      <path d={S} stroke={`url(#st-ink-${uid})`} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }

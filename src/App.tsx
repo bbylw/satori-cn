@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import satori from "satori"
-import { SatoriLogo } from "./Logo"
+import SatoriLogo from "./Logo"
 import { initAuroraFx } from "./motion"
 
 // --- fonts ---
@@ -388,7 +388,7 @@ const svg = await satori(
       <nav className="nav" aria-label="主导航">
         <div className="container nav-inner">
           <a href="#" className="brand" aria-label="Satori 中文网首页">
-            <span className="brand-mark"><SatoriLogo size={24} /></span>
+            <span className="brand-mark"><SatoriLogo size={38} /></span>
             <span>Satori <small>中文</small></span>
             <span className="badge">v0.64.3 · 最新</span>
           </a>
