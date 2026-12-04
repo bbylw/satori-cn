@@ -4,9 +4,9 @@
 
 > **注意**
 >
-> 若要在你的项目中使用 Satori 生成 PNG 图片（如 Open Graph 图片和社交分享卡片），请查看我们的[公告](https://vercel.com/blog/introducing-vercel-og-image-generation-fast-dynamic-social-card-images)以及[Vercel 的 Open Graph 图片生成文档 →](https://vercel.com/docs/og-image-generation)
+> 若要在你的项目中使用 Satori 生成 PNG 图片（如 Open Graph 图片和社交分享卡片），请查看我们的[公告](https://vercel.com/blog/introducing-vercel-og-image-generation-fast-dynamic-social-card-images)以及[Vercel 的 Open Graph 图片生成文档](https://vercel.com/docs/og-image-generation)
 >
-> 若要在 Next.js 中使用，请查看 [Open Graph 图片生成示例 →](https://vercel.com/docs/og-image-generation/examples)
+> 若要在 Next.js 中使用，请查看 [Open Graph 图片生成示例](https://vercel.com/docs/og-image-generation/examples)
 
 ## 概述
 

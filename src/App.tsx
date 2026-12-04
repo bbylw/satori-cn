@@ -78,7 +78,7 @@ function TemplateView({ k, opts }: { k: TemplateKey; opts: PlaygroundOpts }) {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <div style={{ width: 36, height: 36, borderRadius: 10, background: opts.accent, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800 }}>S</div>
-              <span style={{ fontSize: 13, letterSpacing: ".08em", opacity: .7 }}>SATORI · 中文</span>
+              <span style={{ fontSize: 13, letterSpacing: ".08em", opacity: .7 }}>SATORI</span>
             </div>
             <span style={{ fontSize: 11, padding: "6px 10px", borderRadius: 999, border: "1px solid rgba(255,255,255,.15)", background: "rgba(255,255,255,.06)" }}>{opts.tag}</span>
           </div>
@@ -305,7 +305,7 @@ export default function App() {
       <div style={{ width: 600, height: 340, boxSizing: "border-box", display: "flex", flexDirection: "column", background: "linear-gradient(135deg,#0a0a0f 0%,#1a102e 55%,#0a2a2e 100%)", color: "white", padding: 24, fontFamily: "Inter, NotoSC", borderRadius: 16, border: "1px solid rgba(255,255,255,.08)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <div style={{ width: 32, height: 32, borderRadius: 10, background: "linear-gradient(135deg,#8b5cf6,#06b6d4)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900 }}>S</div>
-          <span style={{ fontSize: 12, letterSpacing: ".08em", opacity: .8 }}>SATORI 中文 · vercel/satori</span>
+          <span style={{ fontSize: 12, letterSpacing: ".08em", opacity: .8 }}>SATORI · vercel/satori</span>
           <span style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 6, fontSize: 11, padding: "6px 10px", borderRadius: 999, background: "rgba(16,185,129,.18)", border: "1px solid rgba(16,185,129,.35)", color: "#a7f3d0" }}>
             <span style={{ width: 6, height: 6, borderRadius: 999, background: "#34d399", display: "flex" }} />
             运行中 · 浏览器端生成
@@ -387,9 +387,9 @@ const svg = await satori(
       <div className="grid-overlay" aria-hidden="true" />
       <nav className="nav" aria-label="主导航">
         <div className="container nav-inner">
-          <a href="#" className="brand" aria-label="Satori 中文网首页">
+          <a href="#" className="brand" aria-label="Satori 首页">
             <span className="brand-mark"><SatoriLogo size={38} /></span>
-            <span>Satori <small>中文</small></span>
+            <span>Satori</span>
             <span className="badge">v0.64.3 · 最新</span>
           </a>
           <div className="nav-links">
@@ -397,7 +397,7 @@ const svg = await satori(
             <a href="#gallery" className="nav-secondary">画廊</a>
             <a href="#css" className="nav-secondary">CSS 支持</a>
             <a href="#docs" className="nav-secondary">文档</a>
-            <a href="https://github.com/vercel/satori" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a href="https://github.com/vercel/satori" target="_blank" rel="noreferrer">GitHub</a>
             <a href="#playground" className="nav-cta">立即体验</a>
           </div>
         </div>
@@ -411,7 +411,7 @@ const svg = await satori(
             <h1 className="h1 reveal reveal-d1">用 <em>JSX 与 CSS</em><br />生成精致的 SVG</h1>
             <p className="lead reveal reveal-d1">Satori 将 HTML + CSS 转为 SVG 字符串，底层采用 Taffy 布局（Flexbox / Grid / 块级）与 HarfBuzz 排版，样式与浏览器高度一致。无需截图、无需 Headless，直接在服务端生成 OG 图、社交卡片、封面与海报。</p>
             <div className="hero-actions reveal reveal-d2">
-              <a className="btn btn-aurora" href="#playground">打开实时演练场 →</a>
+              <a className="btn btn-aurora" href="#playground">打开实时演练场</a>
               <a className="btn btn-ghost" href="https://vercel.com/docs/og-image-generation" target="_blank" rel="noreferrer">Vercel OG 文档</a>
             </div>
             <div className="inst reveal reveal-d2"><b>bun add satori</b><span style={{ opacity: .6 }}># 或 npm / pnpm / yarn</span> <button type="button" className="copy" onClick={() => { copy("bun add satori"); showToast("已复制：bun add satori") }}>复制</button></div>
@@ -613,8 +613,8 @@ const svg = await satori(
             </table>
           </div>
           <div style={{ marginTop: 12, display: "flex", gap: 10, flexWrap: "wrap" }}>
-            <a className="mini-btn" href="https://og-playground.vercel.app/" target="_blank" rel="noreferrer">在 OG Playground 交互调试 ↗</a>
-            <a className="mini-btn" href="https://github.com/vercel/satori/blob/main/src/handler/presets.ts" target="_blank" rel="noreferrer">查看受支持 HTML 元素列表 ↗</a>
+            <a className="mini-btn" href="https://og-playground.vercel.app/" target="_blank" rel="noreferrer">在 OG Playground 交互调试</a>
+            <a className="mini-btn" href="https://github.com/vercel/satori/blob/main/src/handler/presets.ts" target="_blank" rel="noreferrer">查看受支持 HTML 元素列表</a>
           </div>
         </div>
       </section>
@@ -702,7 +702,7 @@ const svg = await satori(<div>hello</div>, opts)`}</div>
 
       <footer className="footer">
         <div className="container" style={{ display: "flex", flexWrap: "wrap", gap: 16, justifyContent: "space-between", alignItems: "center" }}>
-          <div>© 2026 Satori 中文网 · 非官方翻译与演练场 · 原作 <a href="https://github.com/vercel/satori" target="_blank" rel="noreferrer">vercel/satori</a> · 作者 Shu Ding</div>
+          <div>© 2026 Satori · 非官方文档与演练场 · 原作 <a href="https://github.com/vercel/satori" target="_blank" rel="noreferrer">vercel/satori</a> · 作者 Shu Ding</div>
           <div style={{ display: "flex", gap: 10 }}>
             <a href="https://vercel.com/blog/introducing-vercel-og-image-generation-fast-dynamic-social-card-images" target="_blank" rel="noreferrer">发布公告</a>
             <a href="https://og-playground.vercel.app/" target="_blank" rel="noreferrer">Playground</a>
@@ -723,7 +723,7 @@ function GalleryThumb({ k, opts }: { k: TemplateKey; opts: PlaygroundOpts }) {
   const s: React.CSSProperties = { fontFamily: "Inter, NotoSC" }
   if (k === "og") return (
     <div style={{ width: "100%", height: "100%", background: "#0a0a0f", color: "white", padding: 14, display: "flex", flexDirection: "column", ...s }}>
-      <div style={{ fontSize: 10, opacity: .6 }}>SATORI · 中文 · {opts.tag}</div>
+      <div style={{ fontSize: 10, opacity: .6 }}>SATORI · {opts.tag}</div>
       <div style={{ fontSize: 18, fontWeight: 800, marginTop: 8, lineHeight: 1.1 }}>{opts.title}</div>
       <div style={{ fontSize: 11, opacity: .6, marginTop: 6, lineHeight: 1.5 }}>{opts.subtitle.slice(0, 42)}…</div>
     </div>

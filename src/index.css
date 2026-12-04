@@ -82,7 +82,6 @@ img,svg{max-width:100%}
   transition:box-shadow .3s var(--ease),filter .3s var(--ease);
 }
 .brand:hover .brand-mark{box-shadow:0 8px 26px rgba(139,92,246,.35)}
-.brand small{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .nav-links{display:flex;gap:6px;align-items:center;font-size:14px;flex:none}
 .nav-links a{padding:8px 10px;border-radius:999px;opacity:.82;white-space:nowrap}
 .nav-links a:hover{opacity:1;color:var(--text-h);background:rgba(255,255,255,.05)}
@@ -400,7 +399,6 @@ input[type=checkbox]{accent-color:#8b5cf6;width:15px;height:15px;cursor:pointer}
 }
 @media(max-width:560px){
   .brand .badge{display:none}
-  .brand small{display:none}
   .hero-card{padding:10px}
   .panel-hd{flex-wrap:wrap}
   .preview-actions{justify-content:flex-start}

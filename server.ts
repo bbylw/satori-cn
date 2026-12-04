@@ -24,4 +24,4 @@ const server = Bun.serve({
   },
 })
 
-console.log(`Satori 中文网 dev → http://localhost:${server.port}`)
+console.log(`Satori dev → http://localhost:${server.port}`)
