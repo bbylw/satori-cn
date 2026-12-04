@@ -46,6 +46,10 @@ function downloadText(filename: string, text: string, mime = "image/svg+xml") {
   URL.revokeObjectURL(url)
 }
 function copy(text: string) { navigator.clipboard.writeText(text) }
+// 多个 satori SVG 同时存在时，mask id 会重复；按渲染作用域改写 id
+function scopeSvgIds(svg: string, scope: string) {
+  return svg.replaceAll("satori_om-id", `satori_${scope}_om-id`)
+}
 
 // --- template definitions ---
 type TemplateKey = "og" | "product" | "stats" | "gradient" | "emoji" | "glass" | "notion" | "squircle"
@@ -55,8 +59,18 @@ type PlaygroundOpts = {
 
 const ACCENTS = ["#8b5cf6", "#06b6d4", "#f43f5e", "#10b981", "#f59e0b", "#3b82f6", "#ec4899"]
 
+// 已加载字体不含 Emoji 字形，用 Twemoji 位图补齐
+const GRAPHEME_IMAGES: Record<string, string> = {
+  "🤯": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f92f.svg",
+  "👋": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f44b.svg",
+  "🌸": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f338.svg",
+  "✨": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/2728.svg",
+  "⚡": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/26a1.svg",
+  "⚡️": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/26a1.svg",
+}
+
 function TemplateView({ k, opts }: { k: TemplateKey; opts: PlaygroundOpts }) {
-  const common: React.CSSProperties = { fontFamily: "Inter, NotoSC, sans-serif" }
+  const common: React.CSSProperties = { fontFamily: "Inter, NotoSC, sans-serif", boxSizing: "border-box" }
   switch (k) {
     case "og":
       return (
@@ -95,7 +109,7 @@ function TemplateView({ k, opts }: { k: TemplateKey; opts: PlaygroundOpts }) {
           </div>
           <div style={{ width: 220, background: `linear-gradient(135deg, ${opts.accent}, #06b6d4)`, display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 10, padding: 16 }}>
             <div style={{ width: 96, height: 96, borderRadius: 20, background: "white", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 36, boxShadow: "0 12px 32px rgba(0,0,0,.2)" }}>⚡️</div>
-            <div style={{ color: "white", fontWeight: 800, fontSize: 13, opacity: .9 }}>HTML → SVG</div>
+            <div style={{ color: "white", fontWeight: 800, fontSize: 13, opacity: .9 }}>HTML » SVG</div>
           </div>
         </div>
       )
@@ -158,7 +172,7 @@ function TemplateView({ k, opts }: { k: TemplateKey; opts: PlaygroundOpts }) {
           </div>
           <div style={{ marginTop: 12, fontSize: 13, lineHeight: 1.7, color: "#334155", display: "flex", flexDirection: "column", gap: 6 }}>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 4, alignItems: "baseline" }}>中文排版：骨、Satori 支持 <span style={{ background: "#f1f5f9", padding: "2px 6px", borderRadius: 6, fontFamily: "monospace" }}>lang="ja-JP"</span> 与 Noto 中文字体。</div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 4, alignItems: "baseline" }}>Emoji：通过 <span style={{ background: "#f1f5f9", padding: "2px 6px", borderRadius: 6, fontFamily: "monospace" }}>graphemeImages</span> 映射任意字形 → SVG 。</div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 4, alignItems: "baseline" }}>Emoji：通过 <span style={{ background: "#f1f5f9", padding: "2px 6px", borderRadius: 6, fontFamily: "monospace" }}>graphemeImages</span> 将任意字形映射为 SVG 图片。</div>
             <div style={{ display: "flex", gap: 8, marginTop: 6, alignItems: "center", flexWrap: "wrap" }}>
               <span style={{ background: "#0f172a", color: "white", padding: "6px 10px", borderRadius: 999, fontSize: 12 }}>你好 👋</span>
               <span style={{ background: "#f43f5e", color: "white", padding: "6px 10px", borderRadius: 999, fontSize: 12 }}>こんにちは 🌸</span>
@@ -271,10 +285,11 @@ export default function App() {
       width: opts.width,
       height: opts.height,
       fonts: fonts as any,
+      graphemeImages: GRAPHEME_IMAGES,
       embedFont,
       debug,
     }).then(out => {
-      if (id === genRef.current) { setSvg(out); setGenerating(false) }
+      if (id === genRef.current) { setSvg(scopeSvgIds(out, "preview")); setGenerating(false) }
     }).catch(e => {
       console.error(e)
       if (id === genRef.current) setGenerating(false)
@@ -287,16 +302,19 @@ export default function App() {
     if (!fonts) return
     void ["Satori"]
     satori(
-      <div style={{ width: 600, height: 340, display: "flex", flexDirection: "column", background: "linear-gradient(135deg,#0a0a0f 0%,#1a102e 55%,#0a2a2e 100%)", color: "white", padding: 24, fontFamily: "Inter, NotoSC", borderRadius: 16, border: "1px solid rgba(255,255,255,.08)" }}>
+      <div style={{ width: 600, height: 340, boxSizing: "border-box", display: "flex", flexDirection: "column", background: "linear-gradient(135deg,#0a0a0f 0%,#1a102e 55%,#0a2a2e 100%)", color: "white", padding: 24, fontFamily: "Inter, NotoSC", borderRadius: 16, border: "1px solid rgba(255,255,255,.08)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <div style={{ width: 32, height: 32, borderRadius: 10, background: "linear-gradient(135deg,#8b5cf6,#06b6d4)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900 }}>S</div>
           <span style={{ fontSize: 12, letterSpacing: ".08em", opacity: .8 }}>SATORI 中文 · vercel/satori</span>
-          <span style={{ marginLeft: "auto", fontSize: 11, padding: "6px 10px", borderRadius: 999, background: "rgba(16,185,129,.18)", border: "1px solid rgba(16,185,129,.35)", color: "#a7f3d0" }}>● 运行中 · 浏览器端生成</span>
+          <span style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 6, fontSize: 11, padding: "6px 10px", borderRadius: 999, background: "rgba(16,185,129,.18)", border: "1px solid rgba(16,185,129,.35)", color: "#a7f3d0" }}>
+            <span style={{ width: 6, height: 6, borderRadius: 999, background: "#34d399", display: "flex" }} />
+            运行中 · 浏览器端生成
+          </span>
         </div>
         <div style={{ marginTop: 18, fontSize: 44, fontWeight: 900, lineHeight: 1, letterSpacing: "-.03em", display: "flex", alignItems: "baseline" }}>
           <span style={{ background: "linear-gradient(90deg,#a78bfa,#22d3ee)", backgroundClip: "text", color: "transparent" as any }}>HTML</span>
           <span style={{ opacity: .9 }}> + CSS</span>
-          <span style={{ opacity: .5 }}> → </span>
+          <span style={{ opacity: .5 }}> » </span>
           <span style={{ background: "linear-gradient(90deg,#f43f5e,#f59e0b)", backgroundClip: "text", color: "transparent" as any }}>SVG</span>
         </div>
         <div style={{ marginTop: 10, fontSize: 13, opacity: .7, lineHeight: 1.6, maxWidth: 520 }}>无需浏览器 · Taffy 布局 · 支持 Flex/Grid、渐变/阴影/滤镜/裁剪/中日韩排版 · 为 OG Image 而生</div>
@@ -308,13 +326,13 @@ export default function App() {
         <div style={{ display: "flex", gap: 10, marginTop: "auto", alignItems: "center" }}>
           <div style={{ fontSize: 12, opacity: .6 }}>600×340 · embedFont: true · Taffy WASM</div>
           <div style={{ marginLeft: "auto", display: "flex", gap: 6 }}>
-            <div style={{ width: 72, height: 28, borderRadius: 999, background: "white", display: "flex", alignItems: "center", justifyContent: "center", color: "#0a0a0f", fontWeight: 800, fontSize: 11 }}>JSX ✓</div>
-            <div style={{ width: 72, height: 28, borderRadius: 999, background: "transparent", border: "1px solid rgba(255,255,255,.2)", display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontSize: 11 }}>TS ✓</div>
+            <div style={{ width: 72, height: 28, borderRadius: 999, background: "white", display: "flex", alignItems: "center", justifyContent: "center", color: "#0a0a0f", fontWeight: 800, fontSize: 11 }}>JSX</div>
+            <div style={{ width: 72, height: 28, borderRadius: 999, background: "transparent", border: "1px solid rgba(255,255,255,.2)", display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontSize: 11 }}>TS</div>
           </div>
         </div>
       </div> as any,
-      { width: 600, height: 340, fonts: fonts as any }
-    ).then(setHeroSvg).catch(console.error)
+      { width: 600, height: 340, fonts: fonts as any, graphemeImages: GRAPHEME_IMAGES }
+    ).then(svg => setHeroSvg(scopeSvgIds(svg, "hero"))).catch(console.error)
   }, [fonts])
 
   const codeSnippet = useMemo(() => {
@@ -352,61 +370,68 @@ const svg = await satori(
     { key: "squircle", title: "squircle 圆角", desc: "cornerShape 新特性：squircle / scoop / notch", tag: "new" },
   ]
 
+  const loadTemplate = (key: TemplateKey, name: string) => {
+    setActive(key)
+    document.querySelector("#playground")?.scrollIntoView({ behavior: "smooth" })
+    showToast(`已载入：${name}`)
+  }
+
   return (
     <>
+      <a className="skip-link" href="#main">跳到主要内容</a>
       <div className="aurora-field" aria-hidden="true">
         <div className="aurora-blob a1" />
         <div className="aurora-blob a2" />
         <div className="aurora-blob a3" />
       </div>
       <div className="grid-overlay" aria-hidden="true" />
-      <nav className="nav">
+      <nav className="nav" aria-label="主导航">
         <div className="container nav-inner">
-          <a href="#" className="brand">
+          <a href="#" className="brand" aria-label="Satori 中文网首页">
             <span className="brand-mark"><SatoriLogo size={24} /></span>
             <span>Satori <small>中文</small></span>
             <span className="badge">v0.64.3 · 最新</span>
           </a>
           <div className="nav-links">
-            <a href="#playground">演练场</a>
-            <a href="#gallery">画廊</a>
-            <a href="#css">CSS 支持</a>
-            <a href="#docs">文档</a>
+            <a href="#playground" className="nav-secondary">演练场</a>
+            <a href="#gallery" className="nav-secondary">画廊</a>
+            <a href="#css" className="nav-secondary">CSS 支持</a>
+            <a href="#docs" className="nav-secondary">文档</a>
             <a href="https://github.com/vercel/satori" target="_blank" rel="noreferrer">GitHub ↗</a>
             <a href="#playground" className="nav-cta">立即体验</a>
           </div>
         </div>
       </nav>
 
+      <main id="main">
       <header className="hero">
         <div className="container hero-grid">
           <div>
-            <span className="kicker reveal"><i /> 适用于 Node / 浏览器 / Workers · WASM 驱动</span>
+            <span className="kicker reveal"><i aria-hidden="true" /> 适用于 Node / 浏览器 / Workers · WASM 驱动</span>
             <h1 className="h1 reveal reveal-d1">用 <em>JSX 与 CSS</em><br />生成精致的 SVG</h1>
             <p className="lead reveal reveal-d1">Satori 将 HTML + CSS 转为 SVG 字符串，底层采用 Taffy 布局（Flexbox / Grid / 块级）与 HarfBuzz 排版，样式与浏览器高度一致。无需截图、无需 Headless，直接在服务端生成 OG 图、社交卡片、封面与海报。</p>
             <div className="hero-actions reveal reveal-d2">
               <a className="btn btn-aurora" href="#playground">打开实时演练场 →</a>
               <a className="btn btn-ghost" href="https://vercel.com/docs/og-image-generation" target="_blank" rel="noreferrer">Vercel OG 文档</a>
             </div>
-            <div className="inst reveal reveal-d2"><b>bun add satori</b><span style={{ opacity: .6 }}># 或 npm / pnpm / yarn</span> <button className="copy" onClick={() => { copy("bun add satori"); showToast("已复制：bun add satori") }}>复制</button></div>
+            <div className="inst reveal reveal-d2"><b>bun add satori</b><span style={{ opacity: .6 }}># 或 npm / pnpm / yarn</span> <button type="button" className="copy" onClick={() => { copy("bun add satori"); showToast("已复制：bun add satori") }}>复制</button></div>
             <div className="stats reveal reveal-d3">
               <span><strong>80+</strong> CSS 属性</span>
               <span><strong>TTF / OTF / WOFF / WOFF2</strong> 字体</span>
               <span><strong>SVG 1.1</strong> 路径内嵌</span>
-              <span><strong style={{ color: status === "ready" ? "#10b981" : "#f59e0b" }}>{status === "ready" ? "● 字体就绪" : status === "loading" ? "○ 字体加载中…" : "字体加载失败"}</strong></span>
+              <span role="status" aria-live="polite"><strong style={{ color: status === "ready" ? "#10b981" : "#f59e0b" }}>{status === "ready" ? "● 字体就绪" : status === "loading" ? "○ 字体加载中…" : "字体加载失败"}</strong></span>
             </div>
           </div>
           <div className="hero-card reveal reveal-d2">
             <div className="hero-card-bar">
-              <span className="dot" style={{ background: "#f87171" }} />
-              <span className="dot" style={{ background: "#facc15" }} />
-              <span className="dot" style={{ background: "#4ade80" }} />
+              <span className="dot" aria-hidden="true" style={{ background: "#f87171" }} />
+              <span className="dot" aria-hidden="true" style={{ background: "#facc15" }} />
+              <span className="dot" aria-hidden="true" style={{ background: "#4ade80" }} />
               <span style={{ marginLeft: 8, fontSize: 12, color: "#a1a1b5" }}>hero.tsx · 浏览器端由 Satori 生成</span>
-              <span style={{ marginLeft: "auto", fontSize: 11, color: "#10b981", fontWeight: 700 }}>{generating ? "生成中…" : "实时"}</span>
+              <span role="status" aria-live="polite" style={{ marginLeft: "auto", fontSize: 11, color: "#10b981", fontWeight: 700 }}>{generating ? "生成中…" : "实时"}</span>
             </div>
             <div className="hero-svg-wrap">
-              {heroSvg ? <div dangerouslySetInnerHTML={{ __html: heroSvg }} /> : <div style={{ color: "#6b6b82", fontSize: 13 }}>{status === "loading" ? "正在加载字体与 WASM…" : "生成中…"}</div>}
-              <span className="badge-live"><i /> LIVE SVG</span>
+              {heroSvg ? <div role="img" aria-label="Satori 实时生成的 SVG 示例" dangerouslySetInnerHTML={{ __html: heroSvg }} /> : <div style={{ color: "#6b6b82", fontSize: 13 }}>{status === "loading" ? "正在加载字体与 WASM…" : "生成中…"}</div>}
             </div>
             <div style={{ display: "flex", gap: 8, marginTop: 12, flexWrap: "wrap" }}>
               <span className="tag">JSX 运行时</span><span className="tag">Flexbox + Grid (Taffy)</span><span className="tag">HarfBuzz</span><span className="tag">WASM</span>
@@ -429,7 +454,7 @@ const svg = await satori(
               { icon: "🧩", title: "字体即数据", desc: "TTF/OTF/WOFF/WOFF2 内嵌为 <path>，无需外链；也可 embedFont:false 输出 <text> 保留可检索文本。" },
             ].map(c => (
               <div key={c.title} className="card">
-                <div className="icon">{c.icon}</div>
+                <div className="icon" aria-hidden="true">{c.icon}</div>
                 <h3>{c.title}</h3>
                 <p>{c.desc}</p>
               </div>
@@ -447,36 +472,36 @@ const svg = await satori(
             <div className="panel">
               <div className="panel-hd"><h3>模板与参数</h3><span className="badge" style={{ fontSize: 11 }}>{width}×{height}</span></div>
               <div className="controls">
-                <div className="tabs">
+                <div className="tabs" role="group" aria-label="模板选择">
                   {gallery.slice(0, 6).map(g => (
-                    <button key={g.key} className={`tab ${active === g.key ? "active" : ""}`} onClick={() => setActive(g.key)}>{g.title}</button>
+                    <button type="button" key={g.key} className={`tab ${active === g.key ? "active" : ""}`} aria-pressed={active === g.key} onClick={() => setActive(g.key)}>{g.title}</button>
                   ))}
                 </div>
 
                 <div className="field">
-                  <label>标题</label>
-                  <input className="input" value={title} onChange={e => setTitle(e.target.value)} placeholder="输入标题" />
+                  <label htmlFor="pg-title">标题</label>
+                  <input id="pg-title" className="input" value={title} onChange={e => setTitle(e.target.value)} placeholder="输入标题" />
                 </div>
                 <div className="field">
-                  <label>副标题 / 描述</label>
-                  <textarea className="textarea" value={subtitle} onChange={e => setSubtitle(e.target.value)} />
+                  <label htmlFor="pg-subtitle">副标题 / 描述</label>
+                  <textarea id="pg-subtitle" className="textarea" value={subtitle} onChange={e => setSubtitle(e.target.value)} />
                 </div>
                 <div className="row2">
-                  <div className="field"><label>标签</label><input className="input" value={tag} onChange={e => setTag(e.target.value)} /></div>
+                  <div className="field"><label htmlFor="pg-tag">标签</label><input id="pg-tag" className="input" value={tag} onChange={e => setTag(e.target.value)} /></div>
                   <div className="field"><label>主题色</label>
-                    <div className="color-row">
+                    <div className="color-row" role="group" aria-label="主题色">
                       {ACCENTS.map(c => (
-                        <button key={c} className="color-dot" style={{ background: c, outline: accent === c ? "3px solid white" : "none" }} onClick={() => setAccent(c)} aria-label={c} />
+                        <button type="button" key={c} className="color-dot" style={{ background: c }} onClick={() => setAccent(c)} aria-label={`主题色 ${c}`} aria-pressed={accent === c} title={c} />
                       ))}
                     </div>
                   </div>
                 </div>
 
                 <div className="row2">
-                  <div className="field"><label>宽度 {width}px</label><input type="range" min={320} max={800} value={width} onChange={e => setWidth(Number(e.target.value))} /></div>
-                  <div className="field"><label>高度 {height}px</label><input type="range" min={200} max={480} value={height} onChange={e => setHeight(Number(e.target.value))} /></div>
+                  <div className="field"><label htmlFor="pg-width">宽度 {width}px</label><input id="pg-width" aria-label="画布宽度" aria-valuetext={`${width} 像素`} type="range" min={320} max={800} value={width} onChange={e => setWidth(Number(e.target.value))} /></div>
+                  <div className="field"><label htmlFor="pg-height">高度 {height}px</label><input id="pg-height" aria-label="画布高度" aria-valuetext={`${height} 像素`} type="range" min={200} max={480} value={height} onChange={e => setHeight(Number(e.target.value))} /></div>
                 </div>
-                <div className="field"><label>圆角 {rounded}px</label><input type="range" min={0} max={32} value={rounded} onChange={e => setRounded(Number(e.target.value))} /></div>
+                <div className="field"><label htmlFor="pg-radius">圆角 {rounded}px</label><input id="pg-radius" aria-label="圆角半径" aria-valuetext={`${rounded} 像素`} type="range" min={0} max={32} value={rounded} onChange={e => setRounded(Number(e.target.value))} /></div>
 
                 <div className="row2">
                   <label style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13 }}><input type="checkbox" checked={embedFont} onChange={e => setEmbedFont(e.target.checked)} /> embedFont（内嵌为 path）</label>
@@ -484,8 +509,8 @@ const svg = await satori(
                 </div>
 
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                  <button className="mini-btn" onClick={() => { setTitle("把 HTML & CSS 变成 SVG"); setSubtitle("Satori 在浏览器与 Node 中以同一套布局引擎实时渲染，零依赖于浏览器，完美用于 OG 图、社交卡片与封面生成。"); showToast("已重置文案") }}>重置文案</button>
-                  <button className="mini-btn" onClick={() => { copy(codeSnippet); showToast("代码已复制") }}>复制代码</button>
+                  <button type="button" className="mini-btn" onClick={() => { setTitle("把 HTML & CSS 变成 SVG"); setSubtitle("Satori 在浏览器与 Node 中以同一套布局引擎实时渲染，零依赖于浏览器，完美用于 OG 图、社交卡片与封面生成。"); showToast("已重置文案") }}>重置文案</button>
+                  <button type="button" className="mini-btn" onClick={() => { copy(codeSnippet); showToast("代码已复制") }}>复制代码</button>
                 </div>
               </div>
             </div>
@@ -494,12 +519,12 @@ const svg = await satori(
               <div className="panel-hd">
                 <div className="preview-head">
                   <h3>预览 · {active}</h3>
-                  <span className="badge" style={{ background: generating ? "rgba(245,158,11,.15)" : "rgba(16,185,129,.15)", borderColor: generating ? "rgba(245,158,11,.3)" : "rgba(16,185,129,.3)" }}>{generating ? "生成中…" : "已生成"}</span>
+                  <span className="badge" role="status" aria-live="polite" style={{ background: generating ? "rgba(245,158,11,.15)" : "rgba(16,185,129,.15)", borderColor: generating ? "rgba(245,158,11,.3)" : "rgba(16,185,129,.3)" }}>{generating ? "生成中…" : "已生成"}</span>
                 </div>
                 <div className="preview-actions">
-                  <button className="mini-btn" onClick={() => { if (svg) downloadText(`satori-${active}.svg`, svg); showToast("已下载 SVG") }}>下载 SVG</button>
-                  <button className="mini-btn" onClick={() => { if (svg) copy(svg); showToast("SVG 已复制") }}>复制 SVG</button>
-                  <button className="mini-btn" onClick={() => { if (svg) { const w = window.open(); w?.document.write(svg) } }}>新窗口打开</button>
+                  <button type="button" className="mini-btn" onClick={() => { if (svg) downloadText(`satori-${active}.svg`, svg); showToast("已下载 SVG") }}>下载 SVG</button>
+                  <button type="button" className="mini-btn" onClick={() => { if (svg) copy(svg); showToast("SVG 已复制") }}>复制 SVG</button>
+                  <button type="button" className="mini-btn" onClick={() => { if (svg) { const w = window.open(); w?.document.write(svg) } }}>新窗口打开</button>
                 </div>
               </div>
               <div className="svg-stage">
@@ -507,7 +532,7 @@ const svg = await satori(
                   {status !== "ready" ? (
                     <div style={{ padding: 40, textAlign: "center", color: "#64748b", background: "white" }}>字体加载中…（首次需拉取 Inter / NotoSC WOFF）</div>
                   ) : svg ? (
-                    <div dangerouslySetInnerHTML={{ __html: svg }} />
+                    <div role="img" aria-label="Satori 实时渲染预览 SVG" dangerouslySetInnerHTML={{ __html: svg }} />
                   ) : (
                     <div style={{ padding: 40, textAlign: "center", color: "#64748b", background: "white" }}>生成失败，请检查控制台</div>
                   )}
@@ -527,8 +552,21 @@ const svg = await satori(
             {gallery.map(g => {
               const prevOpts: PlaygroundOpts = { title, subtitle, tag, accent, width: 600, height: 315, rounded: 16 }
               return (
-                <div key={g.key} className="g-card" onClick={() => { setActive(g.key); document.querySelector("#playground")?.scrollIntoView({ behavior: "smooth" }); showToast(`已载入：${g.title}`) }}>
-                  <div className="g-preview">
+                <div
+                  key={g.key}
+                  className="g-card"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`载入模板：${g.title}`}
+                  onClick={() => loadTemplate(g.key, g.title)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault()
+                      loadTemplate(g.key, g.title)
+                    }
+                  }}
+                >
+                  <div className="g-preview" aria-hidden="true">
                     {/* static placeholder via inline svg for gallery thumbnail to avoid many satori calls; show live minimal */}
                     <div style={{ width: "100%", height: "100%", display: "grid", placeItems: "center", background: g.key === "gradient" || g.key === "squircle" ? "#0a0a0f" : "#fff", color: g.key === "gradient" || g.key === "squircle" ? "white" : "#0f172a", padding: 14 }}>
                       <GalleryThumb k={g.key} opts={prevOpts} />
@@ -536,7 +574,7 @@ const svg = await satori(
                   </div>
                   <div className="g-meta">
                     <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 6 }}><span className="tag">{g.tag}</span><span style={{ fontSize: 11, color: "#64748b" }}>{g.key}</span></div>
-                    <h4>{g.title}</h4>
+                    <h3>{g.title}</h3>
                     <p>{g.desc}</p>
                   </div>
                 </div>
@@ -552,7 +590,8 @@ const svg = await satori(
           <p className="sub">Satori 采用 Taffy 布局 + 自研渲染，支持下表子集（与浏览器高度一致，但非 100% 完整）。更多示例见上方演练场。</p>
           <div className="table-wrap">
             <table>
-              <thead><tr><th>分类</th><th>属性</th><th>支持</th><th>示例</th></tr></thead>
+              <caption className="sr-only">Satori CSS 属性支持情况</caption>
+              <thead><tr><th scope="col">分类</th><th scope="col">属性</th><th scope="col">支持</th><th scope="col">示例</th></tr></thead>
               <tbody>
                 <tr><td>布局</td><td>display: flex / block / none / contents / -webkit-box</td><td className="ok">✓</td><td>div 多子节点请用 flex</td></tr>
                 <tr><td>定位</td><td>position: relative / absolute / static + top/right/bottom/left</td><td className="ok">✓</td><td>绝对定位卡片</td></tr>
@@ -602,7 +641,7 @@ const svg = await satori(
           </div>
 
           <div className="panel" style={{ marginTop: 16 }}>
-            <div className="panel-hd"><h3>最小可运行示例</h3><button className="mini-btn" onClick={() => { copy(`import satori from 'satori'\nconst svg = await satori(<div style={{color:'black'}}>hello, world</div>, { width:600, height:400, fonts:[{name:'Roboto', data: robotoData, weight:400, style:'normal'}] })\n`); showToast("已复制示例") }}>复制</button></div>
+            <div className="panel-hd"><h3>最小可运行示例</h3><button type="button" className="mini-btn" onClick={() => { copy(`import satori from 'satori'\nconst svg = await satori(<div style={{color:'black'}}>hello, world</div>, { width:600, height:400, fonts:[{name:'Roboto', data: robotoData, weight:400, style:'normal'}] })\n`); showToast("已复制示例") }}>复制</button></div>
             <div className="code-block">{`import satori from 'satori'
 
 // 浏览器
@@ -671,8 +710,9 @@ const svg = await satori(<div>hello</div>, opts)`}</div>
           </div>
         </div>
       </footer>
+      </main>
 
-      {toast && <div className="toast">{toast}</div>}
+      {toast && <div className="toast" role="status" aria-live="polite">{toast}</div>}
       <style>{`@media(max-width:800px){ .docs-grid{grid-template-columns:1fr!important} }`}</style>
     </>
   )
